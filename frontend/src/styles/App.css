@@ -1,0 +1,488 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Support Ticket System — Styles
+   Clean, functional design focused on usability over aesthetics.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Reset & Base ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background: #f5f7fa;
+  color: #1a202c;
+  line-height: 1.6;
+}
+
+/* ── Layout ────────────────────────────────────────────────────────── */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.app-header {
+  text-align: center;
+  padding: 2rem 0 1rem;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.app-subtitle {
+  color: #718096;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+.app-section {
+  margin-bottom: 2.5rem;
+}
+
+.app-section h2 {
+  font-size: 1.35rem;
+  color: #2d3748;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* ── Stats Dashboard ───────────────────────────────────────────────── */
+.stats-dashboard h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.stats-cards {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 140px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card--open {
+  border-left: 4px solid #3182ce;
+}
+
+.stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #718096;
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stats-breakdowns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .stats-breakdowns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.breakdown {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.breakdown h3 {
+  font-size: 1rem;
+  color: #4a5568;
+  margin-bottom: 0.75rem;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.breakdown-row .badge {
+  min-width: 70px;
+  text-align: center;
+}
+
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background: #edf2f7;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+/* Bar fill colors by type */
+.bar-fill--low,
+.bar-fill--general {
+  background: #a0aec0;
+}
+.bar-fill--medium,
+.bar-fill--account {
+  background: #4299e1;
+}
+.bar-fill--high,
+.bar-fill--billing {
+  background: #ed8936;
+}
+.bar-fill--critical,
+.bar-fill--technical {
+  background: #e53e3e;
+}
+
+.breakdown-count {
+  min-width: 30px;
+  text-align: right;
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.stats-loading,
+.stats-error {
+  text-align: center;
+  padding: 2rem;
+  color: #718096;
+}
+
+/* ── Ticket Form ───────────────────────────────────────────────────── */
+.ticket-form {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #4a5568;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #2d3748;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+}
+
+.char-count {
+  position: absolute;
+  right: 0.5rem;
+  top: 0;
+  font-size: 0.75rem;
+  color: #a0aec0;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.classify-indicator {
+  display: block;
+  font-size: 0.85rem;
+  color: #805ad5;
+  margin-top: 0.35rem;
+  animation: pulse 1.5s infinite;
+}
+
+.ai-badge {
+  font-size: 0.7rem;
+  color: #805ad5;
+  margin-left: 0.5rem;
+  font-weight: 400;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: #4299e1;
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: #3182ce;
+}
+
+/* ── Messages ──────────────────────────────────────────────────────── */
+.msg {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.msg--success {
+  background: #f0fff4;
+  color: #276749;
+  border: 1px solid #c6f6d5;
+}
+
+.msg--error {
+  background: #fff5f5;
+  color: #c53030;
+  border: 1px solid #fed7d7;
+}
+
+/* ── Ticket Filters ────────────────────────────────────────────────── */
+.ticket-filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  flex: 1;
+}
+
+.filter-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #718096;
+  margin-bottom: 0.25rem;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+/* ── Ticket Table ──────────────────────────────────────────────────── */
+.ticket-table-wrapper {
+  overflow-x: auto;
+}
+
+.ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ticket-table th {
+  background: #f7fafc;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #4a5568;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.ticket-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+.ticket-table tbody tr:hover {
+  background: #f7fafc;
+}
+
+.ticket-title {
+  font-weight: 600;
+  color: #2d3748;
+  max-width: 200px;
+}
+
+.ticket-desc {
+  color: #718096;
+  max-width: 300px;
+  font-size: 0.85rem;
+}
+
+.ticket-date {
+  white-space: nowrap;
+  color: #a0aec0;
+  font-size: 0.85rem;
+}
+
+.status-select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Priority badges */
+.badge--low {
+  background: #edf2f7;
+  color: #718096;
+}
+.badge--medium {
+  background: #ebf8ff;
+  color: #2b6cb0;
+}
+.badge--high {
+  background: #fefcbf;
+  color: #975a16;
+}
+.badge--critical {
+  background: #fff5f5;
+  color: #c53030;
+}
+
+/* Category badges */
+.badge--billing {
+  background: #faf5ff;
+  color: #6b46c1;
+}
+.badge--technical {
+  background: #fff5f5;
+  color: #c53030;
+}
+.badge--account {
+  background: #ebf8ff;
+  color: #2b6cb0;
+}
+.badge--general {
+  background: #edf2f7;
+  color: #718096;
+}
+
+/* Status badges (for potential future use) */
+.badge--open {
+  background: #ebf8ff;
+  color: #2b6cb0;
+}
+.badge--in_progress {
+  background: #fefcbf;
+  color: #975a16;
+}
+.badge--resolved {
+  background: #f0fff4;
+  color: #276749;
+}
+.badge--closed {
+  background: #edf2f7;
+  color: #718096;
+}
+
+/* ── Empty / Loading States ────────────────────────────────────────── */
+.loading,
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: #a0aec0;
+  font-size: 0.95rem;
+}
